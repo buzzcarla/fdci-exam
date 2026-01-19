@@ -1,0 +1,157 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".screens.InputFragment">
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/layout_content"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical"
+        android:padding="@dimen/padding_normal"
+        android:visibility="gone"
+        tools:visibility="visible">
+
+        <TextView
+            android:id="@+id/text_name_label"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/name"
+            android:textColor="@color/black"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <EditText
+            android:id="@+id/text_name"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/fields_height"
+            android:layout_marginTop="@dimen/padding_small"
+            android:background="@drawable/spinner_border"
+            android:hint="@string/enter_name"
+            android:imeOptions="actionNext"
+            android:inputType="textPersonName"
+            android:paddingStart="@dimen/padding_general"
+            android:textSize="@dimen/smaller_text_size"
+            app:layout_constraintTop_toBottomOf="@id/text_name_label" />
+
+        <TextView
+            android:id="@+id/text_error_no_name"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/error_name"
+            android:textColor="@android:color/holo_red_dark"
+            android:visibility="gone"
+            app:layout_constraintTop_toBottomOf="@id/text_name"
+            tools:visibility="visible" />
+
+        <TextView
+            android:id="@+id/text_region_label"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/padding_medium"
+            android:text="@string/region"
+            android:textColor="@color/black"
+            app:layout_constraintTop_toBottomOf="@id/text_error_no_name" />
+
+        <FrameLayout
+            android:id="@+id/layout_spinner"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/padding_small"
+            android:background="@drawable/spinner_border"
+            app:layout_constraintTop_toBottomOf="@id/text_region_label">
+
+            <Spinner
+                android:id="@+id/spinner_regions"
+                style="@style/Widget.AppCompat.Spinner"
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/fields_height" />
+
+        </FrameLayout>
+
+        <TextView
+            android:id="@+id/text_error_no_region"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/error_region"
+            android:textColor="@android:color/holo_red_dark"
+            android:visibility="gone"
+            app:layout_constraintTop_toBottomOf="@id/layout_spinner"
+            tools:visibility="visible" />
+
+        <TextView
+            android:id="@+id/text_country_label"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/padding_medium"
+            android:text="@string/country"
+            android:textColor="@color/black"
+            app:layout_constraintTop_toBottomOf="@id/text_error_no_region" />
+
+        <AutoCompleteTextView
+            android:id="@+id/auto_complete_countries"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/fields_height"
+            android:layout_marginTop="@dimen/padding_small"
+            android:background="@drawable/spinner_border"
+            android:completionThreshold="1"
+            android:drawableEnd="@drawable/search_24dp"
+            android:drawableTint="@android:color/black"
+            android:hint="@string/country"
+            android:lines="1"
+            android:paddingStart="@dimen/padding_general"
+            android:paddingEnd="@dimen/padding_general"
+            android:textSize="@dimen/smaller_text_size"
+            app:layout_constraintTop_toBottomOf="@id/text_country_label" />
+
+        <TextView
+            android:id="@+id/text_error_no_country"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/error_country"
+            android:textColor="@android:color/holo_red_dark"
+            android:visibility="gone"
+            app:layout_constraintTop_toBottomOf="@id/auto_complete_countries"
+            tools:visibility="visible" />
+
+        <androidx.appcompat.widget.AppCompatButton
+            android:id="@+id/btn_clear"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:text="@string/clear"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toEndOf="@id/btn_submit" />
+
+        <androidx.appcompat.widget.AppCompatButton
+            android:id="@+id/btn_submit"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:text="@string/submit"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toStartOf="@id/btn_clear"
+            app:layout_constraintStart_toStartOf="parent" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+    <LinearLayout
+        android:id="@+id/layout_loading"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:gravity="center"
+        android:orientation="vertical">
+
+        <ProgressBar
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/fetching_countries" />
+
+    </LinearLayout>
+
+</FrameLayout>

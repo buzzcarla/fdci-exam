@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="padding_small">6dp</dimen>
+    <dimen name="padding_general">8dp</dimen>
+    <dimen name="padding_normal">12dp</dimen>
+    <dimen name="padding_medium">16dp</dimen>
+
+    <dimen name="fields_height">60dp</dimen>
+
+
+    <dimen name="smaller_text_size">16sp</dimen>
+    <dimen name="common_text_size">20sp</dimen>
+</resources>

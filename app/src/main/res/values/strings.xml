@@ -1,0 +1,29 @@
+<resources>
+    <string name="app_name">FDCI Exam</string>
+    <string name="fetching_countries">Fetching countries…</string>
+
+    <string name="enter_name">Type your name</string>
+    <string name="select_region">Select your region</string>
+    <string name="enter_country">Enter country</string>
+
+    <string name="submit">Submit</string>
+    <string name="clear">Clear</string>
+    <string name="name">Name</string>
+    <string name="region">Region</string>
+    <string name="country">Country</string>
+
+    <string name="hi">Hi\u0020</string>
+    <string name="your_capital_city_is">Your Capital City is:</string>
+    <string name="you_are_from">You are from</string>
+
+
+    <!--  ERRORS -->
+    <string name="error_name">You must enter your name</string>
+    <string name="error_name_special_chars">Cannot contain alphanumeric characters</string>
+    <string name="error_region">You must select a region</string>
+    <string name="error_country">You must entry a country.</string>
+    <string name="error_invalid_country">The country is invalid.</string>
+    <string name="no_capital_found">Sorry, the country has no listed capital.</string>
+
+
+</resources>

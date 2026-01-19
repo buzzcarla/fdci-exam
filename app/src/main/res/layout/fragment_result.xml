@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+        <import type="android.text.TextUtils" />
+        <variable
+            name="viewModel"
+            type="com.cb.myapplication.viewmodels.AppViewModel" />
+    </data>
+
+    <RelativeLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        tools:context=".ui.ResultFragment">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:gravity="center"
+            android:orientation="vertical">
+
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:textSize="@dimen/common_text_size"
+                    android:textStyle="bold"
+                    android:text="@string/hi" />
+
+                <TextView
+                    android:id="@+id/text_res_name"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:textSize="@dimen/common_text_size"
+                    android:textStyle="bold"
+                    android:text="@{viewModel.result.name}" />
+
+            </LinearLayout>
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textSize="@dimen/common_text_size"
+                android:layout_marginTop="@dimen/padding_medium"
+                android:textStyle="bold"
+                android:text="@string/you_are_from" />
+
+            <TextView
+                android:id="@+id/text_res_location"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textSize="@dimen/common_text_size"
+                android:textStyle="bold"
+                android:text="@{viewModel.result.region + `,`}"/>
+
+
+            <TextView
+                android:id="@+id/text_res_capital"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textSize="@dimen/common_text_size"
+                android:textStyle="bold"
+                android:text="@{viewModel.result.country}"/>
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textSize="@dimen/common_text_size"
+                android:textStyle="bold"
+                android:layout_marginTop="@dimen/padding_medium"
+                android:text="@string/your_capital_city_is" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textSize="@dimen/common_text_size"
+                android:textStyle="bold"
+                android:text="@{TextUtils.isEmpty(viewModel.result.capital) ? @string/no_capital_found : viewModel.result.capital}"/>
+        </LinearLayout>
+
+    </RelativeLayout>
+</layout>
